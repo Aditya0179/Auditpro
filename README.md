@@ -2,6 +2,14 @@
 
 AuditPro is a local Streamlit application for organising audit and assurance work. It stores working records in a local SQLite database named `auditpro.db`.
 
+## Host AuditPro online
+
+AuditPro is a Python Streamlit app, so GitHub Pages cannot run the app itself. Deploy it with [Streamlit Community Cloud](https://share.streamlit.io/): sign in with GitHub, choose **Create app**, then select repository `Aditya0179/Auditpro`, branch `main`, and file `app.py`. After deployment, Streamlit will provide a public `*.streamlit.app` address for the live app.
+
+> **Data and privacy:** the repository does not include `auditpro.db`, so a cloud deployment starts with a new empty database. This app currently has no user login and uses a local SQLite file; treat a public cloud deployment as a demo only. Do not enter real client, engagement, or audit data unless access control and durable, secure database storage have been added.
+
+Once you have deployed the app, replace this note with its live `*.streamlit.app` URL so visitors can open AuditPro directly.
+
 ## Features
 
 - **Overview:** illustrative sample dashboard.
