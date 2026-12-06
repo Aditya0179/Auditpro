@@ -1,48 +1,32 @@
 # AuditPro
 
-AuditPro is a local Streamlit application for organising audit and assurance work. It stores working records in a local SQLite database named `auditpro.db`.
+AuditPro is a browser-based audit and assurance workspace hosted with GitHub Pages.
 
-## Host AuditPro online
+## Open the live app
 
-AuditPro is a Python Streamlit app, so GitHub Pages cannot run the app itself. Deploy it with [Streamlit Community Cloud](https://share.streamlit.io/): sign in with GitHub, choose **Create app**, then select repository `Aditya0179/Auditpro`, branch `main`, and file `app.py`. After deployment, Streamlit will provide a public `*.streamlit.app` address for the live app.
-
-> **Data and privacy:** the repository does not include `auditpro.db`, so a cloud deployment starts with a new empty database. This app currently has no user login and uses a local SQLite file; treat a public cloud deployment as a demo only. Do not enter real client, engagement, or audit data unless access control and durable, secure database storage have been added.
-
-Once you have deployed the app, replace this note with its live `*.streamlit.app` URL so visitors can open AuditPro directly.
+**[Launch AuditPro](https://aditya0179.github.io/Auditpro/)**
 
 ## Features
 
-- **Overview:** illustrative sample dashboard.
-- **Clients & Engagements:** register clients, create audit engagements, and update engagement status.
-- **Risk Assessment:** record inherent/residual risk scores, controls, risk statuses, a heatmap, and CSV export.
-- **Audit Programme:** create engagement-linked procedures, assign owners/due dates, track progress and results.
-- **Evidence Register:** log evidence requests/items, storage references, and review status. The app records references, not the evidence files.
-- **Audit Findings:** document findings, related risks, recommendations, owners, due dates, responses, and remediation status.
-- **Financial Analytics:** enter engagement-linked financial snapshots and review basic ratios/trends.
-- **Reports & Exports:** download registers as CSV files or a ZIP archive.
+- **Overview:** current counts for clients, engagements, risks, procedures, and findings.
+- **Clients & Engagements:** create clients and linked audit assignments; update engagement status.
+- **Risk Assessment:** score inherent and residual risk, record controls and owners, view a heatmap, and track status.
+- **Audit Programme:** add procedures, assign owners and due dates, and track progress.
+- **Evidence Register:** record evidence requests, references, providers, collection dates, and review status.
+- **Audit Findings:** document condition, criteria, root cause, impact, recommendations, ownership, and remediation status.
+- **Financial Analytics:** capture financial snapshots and calculate basic operating profit and current ratio indicators.
+- **Reports & Exports:** download each register as CSV or back up and restore all records as JSON.
 
-## Run on Windows
+## Data storage and privacy
 
-1. Install Python 3.9 or later.
-2. Open PowerShell in this folder.
-3. Create and activate a virtual environment, then install requirements:
+This is a static site. Records are stored in local storage in the browser that you use; they are not sent to a server, shared with other users, or synchronised between your devices. Use **Reports & Exports** regularly to download a JSON backup. Clearing browser storage can erase the records. Do not store confidential client or audit information in this public demo.
 
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
+The earlier Streamlit edition stored data in a local SQLite database. That database is not connected to this browser edition and was not uploaded to GitHub. To transfer records manually, export a CSV from the old app and enter the records here; CSV import is not currently available.
 
-4. Start AuditPro:
+## Run locally
 
-```powershell
-streamlit run app.py
-```
+Open `index.html` in a modern browser. No Python installation or server is required.
 
-5. Open the Local URL printed by Streamlit, usually `http://localhost:8501`. Keep the terminal open while using the app; press `Ctrl+C` to stop it.
+## Hosting
 
-## Data and backups
-
-The app creates `auditpro.db` in its current working directory on first run. Keep this database in the same folder when restarting the app. It is intentionally excluded from Git because it can contain confidential client and audit records. Back it up separately in a secure location. The `venv` folder is also local and excluded; recreate it with the commands above.
-
-The Overview uses illustrative figures. All user-entered operational data is stored locally in SQLite. Evidence files themselves are not uploaded or stored by the app; only their descriptions and references are recorded.
+GitHub Pages publishes this repository as a static site from the repository root. The deployment workflow is in `.github/workflows/pages.yml`; each push to `main` publishes the updated site.
